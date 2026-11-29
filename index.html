@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4eee3">
+<title>现代文学 · 人物总表</title>
+<style>
+  :root {
+    --bg:#f4eee3; --paper:#fffdf8; --ink:#2c2924; --soft:#5d574d;
+    --muted:#968c7d; --line:#e7ddce; --red:#9e3b2d;
+    --red-soft:rgba(158,59,45,.08); --serif:"Noto Serif SC","Songti SC","STSong",serif;
+    --sans:"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--ink); font-family:var(--sans); }
+  body { padding-bottom:env(safe-area-inset-bottom); }
+  button { font:inherit; }
+  .shell { width:100%; max-width:520px; min-height:100vh; margin:0 auto; padding:18px 16px 108px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:22px; }
+  .brand { display:flex; align-items:center; gap:9px; }
+  .seal { width:38px; height:38px; display:grid; place-items:center; border-radius:11px; background:var(--red); color:#fff8ed; font-family:var(--serif); font-size:20px; box-shadow:0 6px 16px rgba(94,43,28,.16); }
+  .brand strong { display:block; font-family:var(--serif); font-size:19px; letter-spacing:.06em; }
+  .brand small { display:block; margin-top:2px; color:var(--muted); font-size:10px; letter-spacing:.05em; }
+  .pill { border:1px solid rgba(158,59,45,.18); color:var(--red); background:rgba(255,253,248,.62); border-radius:999px; padding:6px 9px; font-size:10px; white-space:nowrap; }
+  .eyebrow { margin:0 0 7px; color:var(--red); font-size:9px; font-weight:700; letter-spacing:.16em; }
+  h1 { margin:0 0 9px; font-family:var(--serif); font-size:30px; line-height:1.3; letter-spacing:.02em; }
+  .lead { margin:0 0 22px; color:var(--soft); font-size:12px; line-height:1.8; }
+  .person-section { display:flex; align-items:flex-start; gap:12px; padding:20px 0; border-top:1px solid var(--line); }
+  .person-section:first-of-type { border-top:0; padding-top:0; }
+  .person-rail { flex:none; width:54px; position:sticky; top:12px; align-self:flex-start; padding:10px 0 9px; border:1px solid var(--line); border-radius:12px; background:var(--paper); text-align:center; box-shadow:0 3px 12px rgba(79,59,35,.035); }
+  .rail-seal { width:29px; height:29px; margin:0 auto 8px; display:grid; place-items:center; border-radius:8px; background:var(--red); color:#fff8ed; font-family:var(--serif); font-size:15px; }
+  .rail-name { font-family:var(--serif); font-size:21px; line-height:1.05; writing-mode:vertical-rl; letter-spacing:.08em; margin:0 auto; }
+  .rail-sub { margin-top:8px; color:var(--muted); font-size:8px; line-height:1.55; }
+  .person-body { flex:1; min-width:0; }
+  .person-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .person-head h2 { margin:0; font-family:var(--serif); font-size:23px; font-weight:600; }
+  .person-head span { color:var(--muted); font-size:10px; white-space:nowrap; }
+  .group-block { margin-top:14px; }
+  .group-title { display:flex; align-items:baseline; gap:6px; margin-bottom:7px; }
+  .group-title span { color:var(--red); font-size:8px; letter-spacing:.08em; }
+  .group-title h3 { margin:0; font-family:var(--serif); font-size:13px; font-weight:600; color:var(--soft); }
+  .memory-list { display:grid; gap:7px; }
+  .item { border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:10px 10px; box-shadow:0 2px 8px rgba(79,59,35,.025); }
+  .item-head { display:flex; gap:5px; align-items:flex-start; }
+  .num { flex:none; width:1.5em; color:var(--muted); font-size:9px; line-height:1.9; }
+  .qtext { flex:1; font-family:var(--serif); font-size:13px; line-height:1.7; }
+  .blank-fill { color:var(--red); font-family:var(--serif); font-weight:600; border-bottom:1px solid rgba(158,59,45,.35); padding:0 2px; }
+  .empty { padding:36px 14px; border:1px dashed var(--line); border-radius:14px; color:var(--muted); font-size:12px; line-height:1.9; text-align:center; }
+  .quiz-sheet { padding-top:2px; }
+  .quiz-list { display:grid; gap:10px; }
+  .quiz-item { padding:15px 13px; border:1px solid var(--line); border-radius:13px; background:var(--paper); box-shadow:0 4px 14px rgba(79,59,35,.035); }
+  .quiz-item .qtext { font-size:15px; line-height:1.75; }
+  .quiz-item.revealed { border-color:rgba(158,59,45,.22); background:linear-gradient(145deg,#fffefa,rgba(158,59,45,.025)); }
+  .tabbar { position:fixed; z-index:10; left:50%; bottom:0; transform:translateX(-50%); width:100%; max-width:520px; display:flex; gap:5px; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:rgba(255,253,248,.94); border-top:1px solid var(--line); backdrop-filter:blur(12px); }
+  .tab { flex:1; appearance:none; border:0; border-radius:10px; padding:8px 4px; background:transparent; color:var(--muted); font-size:10px; }
+  .tab b { display:block; margin-bottom:2px; font-family:var(--serif); font-size:17px; font-weight:500; }
+  .tab.active { color:var(--red); background:var(--red-soft); }
+  @media (max-width:360px) {
+    .person-section { gap:9px; }
+    .person-rail { width:48px; }
+    .rail-name { font-size:19px; }
+    .person-head h2 { font-size:21px; }
+    .qtext { font-size:12.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell" id="app"></div>
+<nav class="tabbar" aria-label="主导航">
+  <button class="tab active" id="tab-memory" type="button"><b>背</b>记忆</button>
+  <button class="tab" id="tab-quiz" type="button"><b>抽</b>抽题</button>
+</nav>
+<script src="people.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PEOPLE = (window.MODERN_PEOPLE || { people: [] }).people;
+  var app = document.getElementById("app");
+  var tabMemory = document.getElementById("tab-memory");
+  var tabQuiz = document.getElementById("tab-quiz");
+  var ALL = [];
+  PEOPLE.forEach(function (p) { p.groups.forEach(function (g) { g.items.forEach(function (item) { ALL.push(item); }); }); });
+  var state = { tab: "memory", quiz: [], shown: {} };
+
+  function newQuiz() {
+    var copy = ALL.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    state.quiz = copy.slice(0, 10);
+    state.shown = {};
+  }
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function filledQuestion(question, answer) {
+    var parts = String(answer || "").split("；");
+    var i = 0;
+    var html = esc(question).replace(/_{2,}/g, function () {
+      var value = parts[i] || "";
+      i += 1;
+      return '<span class="blank-fill">' + esc(value) + '</span>';
+    });
+    if (i < parts.length) html += '<span class="blank-fill">' + esc(parts.slice(i).join("；")) + '</span>';
+    return html;
+  }
+  function count(p) {
+    return p.groups.reduce(function (n, g) { return n + g.items.length; }, 0);
+  }
+  function total() {
+    return PEOPLE.reduce(function (n, p) { return n + count(p); }, 0);
+  }
+  function tabs() {
+    tabMemory.classList.toggle("active", state.tab === "memory");
+    tabQuiz.classList.toggle("active", state.tab === "quiz");
+  }
+  function renderMemory() {
+    state.tab = "memory";
+    tabs();
+    app.innerHTML =
+      '<header class="top"><div class="brand"><span class="seal">文</span><span><strong>现代文学</strong><small>人物总表</small></span></div><span class="pill">' + total() + ' 道</span></header>' +
+      '<p class="eyebrow">MEMORY</p>' +
+      '<h1>一页看完，<br>直接往下滑。</h1>' +
+      '<p class="lead">不用点人物。每个人物一段，左边是人物，右边是相关题；答案已经填在横线上，红色就是答案。</p>' +
+      PEOPLE.map(function (p) {
+        return '<section class="person-section"><aside class="person-rail"><div class="rail-seal">' + esc(p.name.slice(0, 1)) + '</div><div class="rail-name">' + esc(p.name) + '</div><div class="rail-sub">' + count(p) + ' 题</div></aside><div class="person-body">' +
+          '<div class="person-head"><h2>' + esc(p.name) + '</h2><span>' + count(p) + ' 道</span></div>' +
+          p.groups.map(function (group, gi) {
+            return '<div class="group-block"><div class="group-title"><span>' + String(gi + 1).padStart(2, "0") + '</span><h3>' + esc(group.title) + '</h3></div><div class="memory-list">' +
+              group.items.map(function (item, i) {
+                return '<div class="item"><div class="item-head"><span class="num">' + String(i + 1).padStart(2, "0") + '</span><span class="qtext">' + filledQuestion(item.question, item.answer) + '</span></div></div>';
+              }).join("") + '</div></div>';
+          }).join("") +
+          '</div></section>';
+      }).join("");
+  }
+  function renderQuiz() {
+    state.tab = "quiz";
+    if (!state.quiz.length) newQuiz();
+    tabs();
+    app.innerHTML = '<div class="quiz-sheet"><div class="quiz-list">' + state.quiz.map(function (item, i) {
+      var shown = Boolean(state.shown[i]);
+      return '<div class="quiz-item' + (shown ? " revealed" : "") + '" data-reveal="' + i + '"><span class="qtext">' + (shown ? filledQuestion(item.question, item.answer) : esc(item.question)) + '</span></div>';
+    }).join("") + '</div></div>';
+  }
+  tabMemory.addEventListener("click", renderMemory);
+  tabQuiz.addEventListener("click", function () { newQuiz(); renderQuiz(); });
+  app.addEventListener("click", function (e) {
+    var card = e.target.closest("[data-reveal]");
+    if (!card) return;
+    var index = card.getAttribute("data-reveal");
+    state.shown[index] = !state.shown[index];
+    renderQuiz();
+  });
+  renderMemory();
+})();
+</script>
+</body>
+</html>
